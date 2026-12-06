@@ -1,0 +1,31 @@
+table Dim_Payment
+	lineageTag: d4d38c34-6a8d-43ca-8699-6bb43cfac3dc
+
+	column payment_type
+		dataType: string
+		lineageTag: a1076180-0410-4390-9a65-df7723d8c6ea
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column payment_installments
+		dataType: int64
+		lineageTag: cd1ad2b6-383f-43c2-8d5a-42121115b8a0
+		summarizeBy: none
+		sourceColumn: payment_installments
+
+	column payment_key
+		dataType: double
+		lineageTag: 6ed730af-6098-493d-bb3d-8cac82c16542
+		summarizeBy: none
+		sourceColumn: payment_key
+
+	partition Dim_Payment = m
+		mode: import
+		source =
+				let
+				 Source = Csv.Document(File.Contents(DataFolder & "\star_schema\Dim_Payment.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				 T = Table.TransformColumnTypes(H, {{"payment_type", type text}, {"payment_installments", Int64.Type}, {"payment_key", type number}}, "en-US")
+				in
+				 T
+

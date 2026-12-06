@@ -1,0 +1,55 @@
+table Dim_Product
+	lineageTag: 8fafa26c-eecf-490f-a168-54be033ba945
+
+	column product_id
+		dataType: string
+		lineageTag: daa76ea1-e906-4ce3-82a0-a64cdbb06b84
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_category_name
+		dataType: string
+		lineageTag: ee61e496-6b6a-4d26-9731-d5bd54313347
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+	column product_weight_g
+		dataType: double
+		lineageTag: 9c9cb80b-4c01-4e13-b0fc-5fd8b2b8ad5f
+		summarizeBy: none
+		sourceColumn: product_weight_g
+
+	column product_length_cm
+		dataType: double
+		lineageTag: 7ade10be-48e1-426a-ad0f-0518aa8e8b1a
+		summarizeBy: none
+		sourceColumn: product_length_cm
+
+	column product_height_cm
+		dataType: double
+		lineageTag: 37799355-413d-4ffe-8939-6de8443427a3
+		summarizeBy: none
+		sourceColumn: product_height_cm
+
+	column product_width_cm
+		dataType: double
+		lineageTag: 2cdf88fc-349c-4c59-8476-a29f419bd918
+		summarizeBy: none
+		sourceColumn: product_width_cm
+
+	column product_volume_cm3
+		dataType: double
+		lineageTag: b5f69a26-a286-4d23-85bc-2bc660d21135
+		summarizeBy: none
+		sourceColumn: product_volume_cm3
+
+	partition Dim_Product = m
+		mode: import
+		source =
+				let
+				 Source = Csv.Document(File.Contents(DataFolder & "\star_schema\Dim_Product.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				 T = Table.TransformColumnTypes(H, {{"product_id", type text}, {"product_category_name", type text}, {"product_weight_g", type number}, {"product_length_cm", type number}, {"product_height_cm", type number}, {"product_width_cm", type number}, {"product_volume_cm3", type number}}, "en-US")
+				in
+				 T
+

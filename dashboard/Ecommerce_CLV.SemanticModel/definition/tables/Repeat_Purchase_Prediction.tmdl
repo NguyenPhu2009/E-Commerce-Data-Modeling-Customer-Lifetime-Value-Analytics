@@ -1,0 +1,53 @@
+table Repeat_Purchase_Prediction
+	lineageTag: c6b96e27-cc7c-4e13-8dcc-95cfd04b7d78
+
+	measure 'Tier Customers' = COUNTROWS(Repeat_Purchase_Prediction)
+		formatString: #,0
+		lineageTag: b9fbf0c9-7fb8-4f9a-826c-58414564d0d5
+
+	measure 'Repeat Rate' = AVERAGE(Repeat_Purchase_Prediction[is_repeat_customer])
+		formatString: 0.00%
+		lineageTag: e1718d00-5e8c-46c4-9c8d-0a4704af397a
+
+	measure 'Repeat Customers' = SUM(Repeat_Purchase_Prediction[is_repeat_customer])
+		formatString: #,0
+		lineageTag: 11434ac9-faa6-4fed-b2af-edee729b4ab6
+
+	measure 'Avg Repeat Probability' = AVERAGE(Repeat_Purchase_Prediction[repeat_purchase_probability])
+		formatString: 0.0%
+		lineageTag: 73747c1d-0aed-47fd-80bc-fe0e808aba68
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 847b68ca-1677-4dfe-9bce-154f47568b2e
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column repeat_purchase_probability
+		dataType: double
+		lineageTag: f0be88c6-f9ce-408c-a7a9-7af3b5fc31d9
+		summarizeBy: none
+		sourceColumn: repeat_purchase_probability
+
+	column is_repeat_customer
+		dataType: int64
+		lineageTag: 490d18cc-dbef-4237-b419-9e795d976a8a
+		summarizeBy: none
+		sourceColumn: is_repeat_customer
+
+	column risk_segment
+		dataType: string
+		lineageTag: 9f8974a3-1d65-4cc4-a425-60ad9bd7bfe5
+		summarizeBy: none
+		sourceColumn: risk_segment
+
+	partition Repeat_Purchase_Prediction = m
+		mode: import
+		source =
+				let
+				 Source = Csv.Document(File.Contents(DataFolder & "\model\Repeat_Purchase_Prediction.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				 T = Table.TransformColumnTypes(H, {{"customer_unique_id", type text}, {"repeat_purchase_probability", type number}, {"is_repeat_customer", Int64.Type}, {"risk_segment", type text}}, "en-US")
+				in
+				 T
+

@@ -36,3 +36,10 @@ Dự án này xây dựng một luồng xử lý dữ liệu (Data Pipeline) ho�
 |   └── segmentation_and_modeling.ipynb
 ├── dashboard/
 └── README.md
+
+## Dashboard (Power BI)
+
+File PBIP: `dashboard/Ecommerce_CLV.pbip` (mở bằng Power BI Desktop, đổi tham số `DataFolder` thành thư mục `data` của repo).
+
+![Page 1](dashboard/images/Ecommerce_CLV_page1.png)
+![Page 2](dashboard/images/Ecommerce_CLV_page2.png)

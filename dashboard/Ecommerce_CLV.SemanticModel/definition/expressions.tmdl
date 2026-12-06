@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\anphu\AppData\Local\Temp\claude\s\557230282697\scratchpad\E-Commerce-Data-Modeling-Customer-Lifetime-Value-Analytics\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 75ba1aa4-eb21-42c4-b78c-fe25489ac365
+
+	annotation PBI_ResultType = Text
+

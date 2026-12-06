@@ -1,0 +1,29 @@
+relationship Fact_Orders_order_date_key_Dim_Date
+	fromColumn: Fact_Orders.order_date_key
+	toColumn: Dim_Date.date_key
+
+relationship Fact_Orders_customer_id_Dim_Customer
+	fromColumn: Fact_Orders.customer_id
+	toColumn: Dim_Customer.customer_id
+
+relationship Fact_Orders_product_id_Dim_Product
+	fromColumn: Fact_Orders.product_id
+	toColumn: Dim_Product.product_id
+
+relationship Fact_Orders_seller_id_Dim_Seller
+	fromColumn: Fact_Orders.seller_id
+	toColumn: Dim_Seller.seller_id
+
+relationship Fact_Orders_payment_key_Dim_Payment
+	fromColumn: Fact_Orders.payment_key
+	toColumn: Dim_Payment.payment_key
+
+relationship Repeat_Purchase_Prediction_customer_unique_id_Customer_Segments
+	fromColumn: Repeat_Purchase_Prediction.customer_unique_id
+	toColumn: Customer_Segments.customer_unique_id
+
+relationship 6efe816d-c61a-4f4d-8b9e-6d222d067147
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Date.date
+	toColumn: LocalDateTable_66e12e5b-e781-4dca-808e-d560c591b094.Date
+
