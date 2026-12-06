@@ -4,7 +4,6 @@
 ![Pandas](https://img.shields.io/badge/Pandas-2C2D72?style=for-the-badge&logo=pandas&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
 ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=black)
-![SQL](https://img.shields.io/badge/SQL-003B57?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 
 ## Project Overview
@@ -20,7 +19,7 @@ Dự án này xây dựng một luồng xử lý dữ liệu (Data Pipeline) ho�
 * **Xử lý dữ liệu mất cân bằng nghiêm trọng (Extreme Imbalanced Data):** Tỉ lệ khách hàng mua lại của Olist chỉ ở mức **~3%**. Việc này khiến mô hình phân loại thông thường bị sai lệch. 
 * **Giải pháp & Đánh đổi (The Trade-off):**
   * Áp dụng kỹ thuật **SMOTE** để tái cân bằng tập huấn luyện và tinh chỉnh **Decision Threshold xuống 0.35**. 
-  * Kết quả: Chấp nhận hi sinh Precision để **tăng Recall của nhóm Repeat Customer từ 2% lên 71%**. 
+  * Kết quả: Chấp nhận hi sinh Precision để **đạt Recall 71% cho nhóm Repeat Customer** (ngưỡng 0.35, SMOTE). 
   * **Business Value:** Trong bài toán E-commerce, chi phí gửi Email/Push Notification cho một tập khách hàng là rất thấp (Low False Positive Cost). Việc tăng Recall giúp hệ thống CRM không bỏ sót bất kỳ khách hàng trung thành tiềm năng nào.
 * **Top Predictors:** Phân tích *Feature Importances* chỉ ra rằng `review_score` (điểm đánh giá ở đơn hàng đầu tiên) là yếu tố quyết định lớn nhất đến việc khách hàng có tiếp tục mua sắm hay không.
 
