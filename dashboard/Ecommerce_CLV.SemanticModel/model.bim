@@ -1,0 +1,579 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Fact_Orders",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_item_id",
+            "dataType": "int64",
+            "sourceColumn": "order_item_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seller_id",
+            "dataType": "string",
+            "sourceColumn": "seller_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_date_key",
+            "dataType": "int64",
+            "sourceColumn": "order_date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_key",
+            "dataType": "double",
+            "sourceColumn": "payment_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_value",
+            "dataType": "double",
+            "sourceColumn": "payment_value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "freight_value",
+            "dataType": "double",
+            "sourceColumn": "freight_value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_score",
+            "dataType": "double",
+            "sourceColumn": "review_score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delivery_days",
+            "dataType": "double",
+            "sourceColumn": "delivery_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_late_delivery",
+            "dataType": "int64",
+            "sourceColumn": "is_late_delivery",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact_Orders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\star_schema\\Fact_Orders.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"order_id\", type text}, {\"order_item_id\", Int64.Type}, {\"customer_id\", type text}, {\"product_id\", type text}, {\"seller_id\", type text}, {\"order_date_key\", Int64.Type}, {\"payment_key\", type number}, {\"payment_value\", type number}, {\"freight_value\", type number}, {\"review_score\", type number}, {\"delivery_days\", type number}, {\"is_late_delivery\", Int64.Type}}, \"en-US\")\nin\n T"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Revenue",
+            "expression": "SUM(Fact_Orders[payment_value])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Orders",
+            "expression": "DISTINCTCOUNT(Fact_Orders[order_id])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg Order Value",
+            "expression": "DIVIDE([Revenue], [Orders])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Avg Review Score",
+            "expression": "AVERAGE(Fact_Orders[review_score])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Late Delivery %",
+            "expression": "AVERAGE(Fact_Orders[is_late_delivery])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Avg Delivery Days",
+            "expression": "AVERAGE(Fact_Orders[delivery_days])",
+            "formatString": "0.0"
+          }
+        ]
+      },
+      {
+        "name": "Dim_Date",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quarter",
+            "dataType": "int64",
+            "sourceColumn": "quarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_of_week",
+            "dataType": "string",
+            "sourceColumn": "day_of_week",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year Month",
+            "dataType": "string",
+            "sourceColumn": "Year Month",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\star_schema\\Dim_Date.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"date\", type date}, {\"date_key\", Int64.Type}, {\"year\", Int64.Type}, {\"month\", Int64.Type}, {\"quarter\", Int64.Type}, {\"day_of_week\", type text}, {\"is_weekend\", Int64.Type}}, \"en-US\"),\n A0 = Table.AddColumn(T, \"Year Month\", each Date.ToText([date], \"yyyy-MM\"), type text)\nin\n A0"
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "Dim_Customer",
+        "columns": [
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_unique_id",
+            "dataType": "string",
+            "sourceColumn": "customer_unique_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_zip_code_prefix",
+            "dataType": "int64",
+            "sourceColumn": "customer_zip_code_prefix",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_city",
+            "dataType": "string",
+            "sourceColumn": "customer_city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_state",
+            "dataType": "string",
+            "sourceColumn": "customer_state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_segment",
+            "dataType": "string",
+            "sourceColumn": "customer_segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ml_cluster",
+            "dataType": "double",
+            "sourceColumn": "ml_cluster",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Customer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\star_schema\\Dim_Customer.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"customer_id\", type text}, {\"customer_unique_id\", type text}, {\"customer_zip_code_prefix\", Int64.Type}, {\"customer_city\", type text}, {\"customer_state\", type text}, {\"customer_segment\", type text}, {\"ml_cluster\", type number}}, \"en-US\")\nin\n T"
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "Dim_Product",
+        "columns": [
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_category_name",
+            "dataType": "string",
+            "sourceColumn": "product_category_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_weight_g",
+            "dataType": "double",
+            "sourceColumn": "product_weight_g",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_length_cm",
+            "dataType": "double",
+            "sourceColumn": "product_length_cm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_height_cm",
+            "dataType": "double",
+            "sourceColumn": "product_height_cm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_width_cm",
+            "dataType": "double",
+            "sourceColumn": "product_width_cm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_volume_cm3",
+            "dataType": "double",
+            "sourceColumn": "product_volume_cm3",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\star_schema\\Dim_Product.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"product_id\", type text}, {\"product_category_name\", type text}, {\"product_weight_g\", type number}, {\"product_length_cm\", type number}, {\"product_height_cm\", type number}, {\"product_width_cm\", type number}, {\"product_volume_cm3\", type number}}, \"en-US\")\nin\n T"
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "Dim_Seller",
+        "columns": [
+          {
+            "name": "seller_id",
+            "dataType": "string",
+            "sourceColumn": "seller_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seller_zip_code_prefix",
+            "dataType": "int64",
+            "sourceColumn": "seller_zip_code_prefix",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seller_city",
+            "dataType": "string",
+            "sourceColumn": "seller_city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seller_state",
+            "dataType": "string",
+            "sourceColumn": "seller_state",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Seller",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\star_schema\\Dim_Seller.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"seller_id\", type text}, {\"seller_zip_code_prefix\", Int64.Type}, {\"seller_city\", type text}, {\"seller_state\", type text}}, \"en-US\")\nin\n T"
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "Dim_Payment",
+        "columns": [
+          {
+            "name": "payment_type",
+            "dataType": "string",
+            "sourceColumn": "payment_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_installments",
+            "dataType": "int64",
+            "sourceColumn": "payment_installments",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_key",
+            "dataType": "double",
+            "sourceColumn": "payment_key",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Payment",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\star_schema\\Dim_Payment.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"payment_type\", type text}, {\"payment_installments\", Int64.Type}, {\"payment_key\", type number}}, \"en-US\")\nin\n T"
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "Customer_Segments",
+        "columns": [
+          {
+            "name": "customer_unique_id",
+            "dataType": "string",
+            "sourceColumn": "customer_unique_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Recency",
+            "dataType": "int64",
+            "sourceColumn": "Recency",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Frequency",
+            "dataType": "int64",
+            "sourceColumn": "Frequency",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Historical_CLV",
+            "dataType": "double",
+            "sourceColumn": "Historical_CLV",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "R_Score",
+            "dataType": "int64",
+            "sourceColumn": "R_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "F_Score",
+            "dataType": "int64",
+            "sourceColumn": "F_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "M_Score",
+            "dataType": "int64",
+            "sourceColumn": "M_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ML_Cluster",
+            "dataType": "int64",
+            "sourceColumn": "ML_Cluster",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "segment_label",
+            "dataType": "string",
+            "sourceColumn": "segment_label",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Customer_Segments",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\model\\Customer_Segments.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"customer_unique_id\", type text}, {\"Recency\", Int64.Type}, {\"Frequency\", Int64.Type}, {\"Historical_CLV\", type number}, {\"R_Score\", Int64.Type}, {\"F_Score\", Int64.Type}, {\"M_Score\", Int64.Type}, {\"ML_Cluster\", Int64.Type}, {\"segment_label\", type text}}, \"en-US\")\nin\n T"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Customers",
+            "expression": "COUNTROWS(Customer_Segments)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg CLV",
+            "expression": "AVERAGE(Customer_Segments[Historical_CLV])",
+            "formatString": "#,0.00"
+          }
+        ]
+      },
+      {
+        "name": "Repeat_Purchase_Prediction",
+        "columns": [
+          {
+            "name": "customer_unique_id",
+            "dataType": "string",
+            "sourceColumn": "customer_unique_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "repeat_purchase_probability",
+            "dataType": "double",
+            "sourceColumn": "repeat_purchase_probability",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_repeat_customer",
+            "dataType": "int64",
+            "sourceColumn": "is_repeat_customer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "risk_segment",
+            "dataType": "string",
+            "sourceColumn": "risk_segment",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Repeat_Purchase_Prediction",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\model\\Repeat_Purchase_Prediction.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"customer_unique_id\", type text}, {\"repeat_purchase_probability\", type number}, {\"is_repeat_customer\", Int64.Type}, {\"risk_segment\", type text}}, \"en-US\")\nin\n T"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Tier Customers",
+            "expression": "COUNTROWS(Repeat_Purchase_Prediction)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Repeat Rate",
+            "expression": "AVERAGE(Repeat_Purchase_Prediction[is_repeat_customer])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Repeat Customers",
+            "expression": "SUM(Repeat_Purchase_Prediction[is_repeat_customer])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg Repeat Probability",
+            "expression": "AVERAGE(Repeat_Purchase_Prediction[repeat_purchase_probability])",
+            "formatString": "0.0%"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Fact_Orders_order_date_key_Dim_Date",
+        "fromTable": "Fact_Orders",
+        "fromColumn": "order_date_key",
+        "toTable": "Dim_Date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "Fact_Orders_customer_id_Dim_Customer",
+        "fromTable": "Fact_Orders",
+        "fromColumn": "customer_id",
+        "toTable": "Dim_Customer",
+        "toColumn": "customer_id"
+      },
+      {
+        "name": "Fact_Orders_product_id_Dim_Product",
+        "fromTable": "Fact_Orders",
+        "fromColumn": "product_id",
+        "toTable": "Dim_Product",
+        "toColumn": "product_id"
+      },
+      {
+        "name": "Fact_Orders_seller_id_Dim_Seller",
+        "fromTable": "Fact_Orders",
+        "fromColumn": "seller_id",
+        "toTable": "Dim_Seller",
+        "toColumn": "seller_id"
+      },
+      {
+        "name": "Fact_Orders_payment_key_Dim_Payment",
+        "fromTable": "Fact_Orders",
+        "fromColumn": "payment_key",
+        "toTable": "Dim_Payment",
+        "toColumn": "payment_key"
+      },
+      {
+        "name": "Repeat_Purchase_Prediction_customer_unique_id_Customer_Segments",
+        "fromTable": "Repeat_Purchase_Prediction",
+        "fromColumn": "customer_unique_id",
+        "toTable": "Customer_Segments",
+        "toColumn": "customer_unique_id"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"C:\\path\\to\\repo\\data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}
